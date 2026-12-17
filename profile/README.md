@@ -55,7 +55,7 @@ Every tool in the Artel suite is designed to work standalone or interlock seamle
 | :--- | :--- | :--- | :--- | :---: |
 | **[ArtelGit](#)** | `GitKraken Pro` / `Tower` | 🐉 **`gorynych-core`**<br>*(Змей Горыныч)* | Multi-headed commit graph visualizer, interactive rebase, worktrees & built-in 3-way merge. | 🚧 *In Forge* |
 | **[ArtelDB](#)** | `DBeaver Enterprise` / `DataGrip` | 👑 **`koshchey-core`**<br>*(Кощей)* | High-speed SQL/NoSQL client, ER-diagrams, deep data vault inspection & visual query builder. | 🚧 *In Forge* |
-| **[ArtelSchema](#)** | `Liquibase Pro` / `Redgate` | 🏠 **`domovoy-core`**<br>*(Домовой)* | Guardian of DB structure: visual schema diff, drift detection, instant rollbacks & changeset gen. | 🚧 *In Forge* |
+| **[ArtelVodianoyBase](#)** | `Liquibase Pro` / `Redgate` | 🏠 **`vodianoy-core`**<br>*(Водяной)* | Guardian of DB structure: visual schema diff, drift detection, instant rollbacks & changeset gen. | 🚧 *In Forge* |
 | **[ArtelCanvas](#)** | `Figma` *(Dev Mode & Editor)* | 🔥 **`zhar-render`**<br>*(Жар-птица)* | GPU-powered (`wgpu`/`taffy`) vector & UI design tool. Local-first files stored directly in Git. | 📋 *Planned* |
 | **[ArtelDiff](#)** | `Beyond Compare` / `Kaleidoscope` | 🌲 **`leshy-core`**<br>*(Леший)* | Blazing-fast folder, binary, archive, and structured table comparison & merging. | 📋 *Planned* |
 | **[ArtelStream](#)** | `Conduktor` / `Offset Explorer` | 🌊 **`vodyanoy-core`**<br>*(Водяной)* | Native desktop GUI for deep message streams: Apache Kafka, RabbitMQ, NATS & Protobuf decoding. | 📋 *Planned* |
