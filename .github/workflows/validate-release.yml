@@ -1,0 +1,33 @@
+name: Validate Release Contract
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+      require_manifest:
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check SemVer tag
+        run: |
+          if ! echo "${{ inputs.tag }}" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'; then
+            echo "Invalid release tag '${{ inputs.tag }}'. Expected strict SemVer: vX.Y.Z"
+            exit 1
+          fi
+          echo "Tag OK: ${{ inputs.tag }}"
+      - name: Check release assets
+        if: ${{ inputs.require_manifest }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ASSETS=$(gh release view "${{ inputs.tag }}" --json assets --jq '.assets[].name')
+          echo "$ASSETS" | grep -qx 'artel-manifest.json' || { echo "Missing artel-manifest.json"; exit 1; }
+          echo "$ASSETS" | grep -Eq '\.sha256$|^SHA256SUMS$' || { echo "Missing SHA-256 checksums"; exit 1; }
+          echo "Release assets OK"

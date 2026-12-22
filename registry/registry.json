@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T09:53:17.423Z",
+  "generated_at": "2026-12-22T12:17:24.896Z",
   "apps": [
     {
       "id": "vodianoy-base",
-      "name": "VodianoyBase",
+      "name": "Artel VodianoyBase",
       "tagline": "Git-like version control for PostgreSQL schemas",
       "repo": "artel-oss/VodianoyBase",
       "runtime": "bundled-jvm",
@@ -286,7 +286,7 @@
     },
     {
       "id": "tsarevna-cache",
-      "name": "TsarevnaCache",
+      "name": "Artel TsarevnaCache",
       "tagline": "Hazelcast cluster & memory inspector",
       "repo": "artel-oss/TsarevnaCache",
       "runtime": "jvm",
@@ -425,7 +425,7 @@
     },
     {
       "id": "poludnitsa-ma",
-      "name": "PoludnitsaMA",
+      "name": "Artel PoludnitsaMA",
       "tagline": "JVM memory & leak inspector",
       "repo": "artel-oss/PoludnitsaMA",
       "runtime": "jvm",
