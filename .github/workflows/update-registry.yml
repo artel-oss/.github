@@ -33,7 +33,13 @@ jobs:
           fi
           curl -sSL https://github.com/jedisct1/minisign/releases/download/0.11/minisign-0.11-linux.tar.gz \
             | tar -xz --strip-components=2 -C /usr/local/bin minisign-linux/x86_64/minisign
-          printf "%s" "$REGISTRY_SIGNING_PRIVATE_KEY" > /tmp/registry.key
+          printf "%s" "$REGISTRY_SIGNING_PRIVATE_KEY" > /tmp/registry.key.in
+          if head -n 1 /tmp/registry.key.in | grep -q "^untrusted comment:"; then
+            mv /tmp/registry.key.in /tmp/registry.key
+          else
+            base64 -d /tmp/registry.key.in > /tmp/registry.key
+            rm -f /tmp/registry.key.in
+          fi
           if [ -n "${REGISTRY_SIGNING_PASSWORD:-}" ]; then
             printf "%s\n" "$REGISTRY_SIGNING_PASSWORD" | minisign -S -s /tmp/registry.key -m registry/registry.json -x registry/registry.json.sig
           else
