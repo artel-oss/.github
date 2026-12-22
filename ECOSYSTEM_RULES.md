@@ -31,6 +31,6 @@
 1. Добавь короткий `AGENTS.md` / `CLAUDE.md` со ссылкой на этот файл.
 2. Подключи проверку в CI:
    ```yaml
-   uses: artel-oss/.github/.github/workflows/validate-release.yml@main
+   uses: artel-oss/.github/.github/workflows/validate-release.yml@v1
    ```
 3. Добавь проект в `artel-oss/.github/registry/apps.json`.
