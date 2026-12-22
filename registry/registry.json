@@ -1,0 +1,470 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-22T09:45:18.654Z",
+  "apps": [
+    {
+      "id": "vodianoy-base",
+      "name": "VodianoyBase",
+      "tagline": "Git-like version control for PostgreSQL schemas",
+      "repo": "artel-oss/VodianoyBase",
+      "runtime": "bundled-jvm",
+      "preserve_files": [
+        "pgvc-environments.json"
+      ],
+      "default_args": [],
+      "health_url": "http://127.0.0.1:8765",
+      "versions": [
+        {
+          "version": "1.10.5",
+          "released_at": "2026-12-22T07:51:47Z",
+          "notes": "## Новая возможность и важное исправление\n\n**Привязка разошедшихся веток теперь создаёт настоящий merge-коммит.** Раньше `Link` заменял собственную историю\nцели историей источника (fast-forward). Теперь, если у цели уже есть своя история и ветки разошлись, привязка\nсохраняет обе линии:\n\n- создаётся merge-коммит с двумя родителями: первый — прежний `HEAD` цели, второй — выбранный коммит источника;\n- сообщение коммита: `Merge <источник> into <цель>`;\n- снимок схемы merge-коммита равен выбранному коммиту источника, SQL при этом не выполняется;\n- прежние коммиты цели больше не удаляются; на графе видны обе линии и две связи merge-коммита;\n- различия живой схемы цели с выбранным коммитом по-прежнему остаются незакоммиченными изменениями;\n- если у цели ещё нет истории, привязка работает как раньше — просто ставит её на выбранный коммит.\n\nСледующие новые коммиты источника вливаются в цель повторной привязкой (следующим merge-коммитом). В окне Sync\nпанель для разошедшейся цели теперь называетс",
+          "artifacts": [
+            {
+              "os": "linux",
+              "arch": "x64",
+              "type": "tar.gz",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.5/VodianoyBase-1.10.5-linux-x64.tar.gz",
+              "sha256": null,
+              "size": 60076987,
+              "entry": "VodianoyBase/bin/VodianoyBase"
+            },
+            {
+              "os": "macos",
+              "arch": "arm64",
+              "type": "tar.gz",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.5/VodianoyBase-1.10.5-macos-arm64.tar.gz",
+              "sha256": null,
+              "size": 55864490,
+              "entry": "VodianoyBase.app/Contents/MacOS/VodianoyBase"
+            },
+            {
+              "os": "windows",
+              "arch": "x64",
+              "type": "zip",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.5/VodianoyBase-1.10.5-windows-x64.zip",
+              "sha256": null,
+              "size": 56296420,
+              "entry": "VodianoyBase/VodianoyBase.exe"
+            },
+            {
+              "os": "any",
+              "arch": "any",
+              "type": "jar",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.5/VodianoyBase-1.10.5.jar",
+              "sha256": null,
+              "size": 24458121,
+              "entry": "VodianoyBase-1.10.5.jar"
+            }
+          ]
+        },
+        {
+          "version": "1.10.4",
+          "released_at": "2026-12-22T06:06:55Z",
+          "notes": "## Исправление\n\n**Браузер снова открывается автоматически.** В v1.10.3 приложение писало «Headless environment: open … manually»\nдаже на обычном рабочем столе: Spring Boot по умолчанию выставлял `java.awt.headless=true` до чтения\n`application.yml`. Теперь основной режим запуска явно отключает этот флаг (`app.setHeadless(false)`), поэтому после\nстарта браузер по умолчанию сам открывает `http://localhost:<порт>/` — включая случай нестандартного порта\n`--server.port=9000`.\n\nДобавлен запасной механизм: если Java Desktop недоступен, URL передаётся системному открывателю\n(`rundll32` / `open` / `xdg-open`). На настоящем headless-сервере автозапуск по-прежнему пропускается с записью URL\nв лог; отключить автозапуск можно `--pgvc.open-browser=false`. Portable-сборки получают исправление автоматически.\n\n## Обновление\n\n`java -jar VodianoyBase-1.10.4.jar` или portable-архив `VodianoyBase-1.10.4-<platform>-<arch>.zip|.tar.gz`.\nДанные предыдущих версий подходят.\n\n---\n\n**Fix (EN):** v1.10.3 treated a ",
+          "artifacts": [
+            {
+              "os": "linux",
+              "arch": "x64",
+              "type": "tar.gz",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.4/VodianoyBase-1.10.4-linux-x64.tar.gz",
+              "sha256": null,
+              "size": 60078682,
+              "entry": "VodianoyBase/bin/VodianoyBase"
+            },
+            {
+              "os": "macos",
+              "arch": "arm64",
+              "type": "tar.gz",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.4/VodianoyBase-1.10.4-macos-arm64.tar.gz",
+              "sha256": null,
+              "size": 55858126,
+              "entry": "VodianoyBase.app/Contents/MacOS/VodianoyBase"
+            },
+            {
+              "os": "windows",
+              "arch": "x64",
+              "type": "zip",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.4/VodianoyBase-1.10.4-windows-x64.zip",
+              "sha256": null,
+              "size": 56289050,
+              "entry": "VodianoyBase/VodianoyBase.exe"
+            },
+            {
+              "os": "any",
+              "arch": "any",
+              "type": "jar",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.4/VodianoyBase-1.10.4.jar",
+              "sha256": null,
+              "size": 24452463,
+              "entry": "VodianoyBase-1.10.4.jar"
+            }
+          ]
+        },
+        {
+          "version": "1.10.3",
+          "released_at": "2026-12-22T05:27:29Z",
+          "notes": "## Улучшения\n\n**Проект больше не выглядит пустым после обновления.** Если в `pgvc-environments.json` уже есть окружения, но у них\nнет workspace-метаданных (старый файл, частичная миграция или рукописный JSON), они подхватываются активным\nworkspace — либо **Default**, если активный не указан. Миграция сразу сохраняется в файл, а активное окружение и\nвыбранная вкладка сохраняются. В результате открытый проект с существующими базами сразу виден в графе, а не\nпоказывает пустой workspace.\n\nЕсли активный workspace всё же пуст, но окружения проекта есть в другой вкладке, вместо общего приветствия\nпоказывается подсказка: «В этом workspace пока нет окружений», имя вкладки с проектом и кнопка **Открыть «…»**.\nМожно также сразу добавить базу в текущий workspace.\n\n**Браузер открывается автоматически.** После запуска приложения на рабочем столе браузер по умолчанию сам открывает\nинтерфейс с нужной страницей и фактическим портом. Например, `--server.port=9000` → `http://localhost:9000/`.\nАдрес всегд",
+          "artifacts": [
+            {
+              "os": "linux",
+              "arch": "x64",
+              "type": "tar.gz",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.3/VodianoyBase-1.10.3-linux-x64.tar.gz",
+              "sha256": null,
+              "size": 60075690,
+              "entry": "VodianoyBase/bin/VodianoyBase"
+            },
+            {
+              "os": "macos",
+              "arch": "arm64",
+              "type": "tar.gz",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.3/VodianoyBase-1.10.3-macos-arm64.tar.gz",
+              "sha256": null,
+              "size": 55857449,
+              "entry": "VodianoyBase.app/Contents/MacOS/VodianoyBase"
+            },
+            {
+              "os": "windows",
+              "arch": "x64",
+              "type": "zip",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.3/VodianoyBase-1.10.3-windows-x64.zip",
+              "sha256": null,
+              "size": 56288457,
+              "entry": "VodianoyBase/VodianoyBase.exe"
+            },
+            {
+              "os": "any",
+              "arch": "any",
+              "type": "jar",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.3/VodianoyBase-1.10.3.jar",
+              "sha256": null,
+              "size": 24451869,
+              "entry": "VodianoyBase-1.10.3.jar"
+            }
+          ]
+        },
+        {
+          "version": "1.10.2",
+          "released_at": "2026-12-21T12:00:46Z",
+          "notes": "## Новая возможность\n\n**Portable-сборки со встроенной Java.** Тем, у кого нет JRE/JDK, больше не нужно ничего устанавливать: скачайте архив\nдля своей ОС, распакуйте и запустите приложение. Java уже внутри.\n\n- **Windows:** `VodianoyBase-1.10.2-windows-x64.zip` → `VodianoyBase.exe`. Открывается окно консоли с логом\n  запуска — держите его открытым, пока работаете с приложением; закройте окно, чтобы остановить сервер.\n- **Linux:** `VodianoyBase-1.10.2-linux-x64.tar.gz` → `bin/VodianoyBase`.\n- **macOS:** `VodianoyBase-1.10.2-macos-<arch>.tar.gz` → `VodianoyBase.app` (архитектура — в имени файла).\n- После запуска откройте http://localhost:8765 в браузере.\n\nPortable-лаунчер хранит `pgvc-environments.json` рядом с приложением, а не в текущей папке запуска (Windows — рядом с\nexe, Linux — корень portable-папки, macOS — рядом с `.app`). Путь можно переопределить параметром\n`--pgvc.environments-file=…`. Обычный `VodianoyBase-1.10.2.jar` по-прежнему публикуется для машин с Java 17+.\n\nСборки собран",
+          "artifacts": [
+            {
+              "os": "linux",
+              "arch": "x64",
+              "type": "tar.gz",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.2/VodianoyBase-1.10.2-linux-x64.tar.gz",
+              "sha256": null,
+              "size": 60073825,
+              "entry": "VodianoyBase/bin/VodianoyBase"
+            },
+            {
+              "os": "macos",
+              "arch": "arm64",
+              "type": "tar.gz",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.2/VodianoyBase-1.10.2-macos-arm64.tar.gz",
+              "sha256": null,
+              "size": 55854448,
+              "entry": "VodianoyBase.app/Contents/MacOS/VodianoyBase"
+            },
+            {
+              "os": "windows",
+              "arch": "x64",
+              "type": "zip",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.2/VodianoyBase-1.10.2-windows-x64.zip",
+              "sha256": null,
+              "size": 56285635,
+              "entry": "VodianoyBase/VodianoyBase.exe"
+            },
+            {
+              "os": "any",
+              "arch": "any",
+              "type": "jar",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.2/VodianoyBase-1.10.2.jar",
+              "sha256": null,
+              "size": 24447962,
+              "entry": "VodianoyBase-1.10.2.jar"
+            }
+          ]
+        },
+        {
+          "version": "1.10.1",
+          "released_at": "2026-12-21T08:37:47Z",
+          "notes": "## Новая возможность\n\n**Workspace — вкладки независимых баз.** Над рабочей областью появилась строка вкладок **Workspace**. Один workspace\nобъединяет окружения одной базы или проекта; граф коммитов, ветки, Working Tree, список окружений, матрица, Sync\nи все списки выбора показывают только окружения активной вкладки. Коммиты другого проекта больше не смешиваются с\nтекущими и не мешают операциям этого workspace.\n\n- **＋** создаёт workspace и открывает его пустую вкладку; карандаш переименовывает активный, корзина удаляет пустой\n  workspace (непустой или последний удалить нельзя).\n- Каждый workspace запоминает своё активное окружение: при переключении вкладки возвращается та база, которая была\n  выбрана в ней в прошлый раз.\n- Окружение можно создать в нужном workspace или перенести в другой через поле **Workspace** в редакторе окружения.\n  После переноса оно исчезает из старой вкладки и появляется в новой; история в самой базе не меняется.\n- Сравнение, push, link и Sync разрешены только дл",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "type": "jar",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.1/VodianoyBase-1.10.1.jar",
+              "sha256": null,
+              "size": 24447102,
+              "entry": "VodianoyBase-1.10.1.jar"
+            }
+          ]
+        },
+        {
+          "version": "1.10.0",
+          "released_at": "2026-12-18T10:12:57Z",
+          "notes": "## Документация\n\n**Версия 1.10.0 — документационный релиз.** Поведение программы не менялось; дополнены README и руководство\nпользователя по итогам ревизии последних 26 коммитов (v1.9.1–v1.9.26).\n\n- **README** (RU/EN): в разделе возможностей отражены изменения истории (жёсткий сброс к любому коммиту, перенос\n  ветки без изменения БД, откат без SQL при взаимно погашенных изменениях), переименование коммита, **Amend HEAD**,\n  обозреватель схемы с группировкой таблиц по схемам и загрузочной заглушкой, выбор изменений перетаскиванием и\n  подсветка старого/нового SQL. Добавлен блок о сравнении с учётом PostgreSQL (OID, `SET SCHEMA`, sequence/партиции,\n  deparser представлений PG 14–17). Быстрый старт обновлён под выбор базы и схем через host / port (или JDBC URL).\n- **Руководство пользователя** (`docs/MANUAL_RU.md`, `docs/MANUAL_EN.md`): добавлены разделы о переносе объектов\n  между схемами (`SET SCHEMA`, sequence с новым OID, `OWNED BY`), о производных FK/DEFAULT, которые не считаются\n  из",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "type": "jar",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.0/VodianoyBase-1.10.0.jar",
+              "sha256": null,
+              "size": 24430698,
+              "entry": "VodianoyBase-1.10.0.jar"
+            }
+          ]
+        },
+        {
+          "version": "1.9.26",
+          "released_at": "2026-12-18T09:44:04Z",
+          "notes": "## Улучшение\n\n**Стало видно, что именно изменилось в UP/DOWN SQL.** Для изменённых и переименованных объектов блоки UP и DOWN\nтеперь сравниваются: изменённые строки подсвечиваются зелёным (новая версия) и красным (старая), а внутри строк\nподсвечиваются изменённые слова и фрагменты.\n\n- Например, у изменённого комментария подсвечивается только изменившееся слово (`billing` → `finance`), а у\n  view — изменённая строка условия и значение внутри неё (`0` → `10`).\n- Длинные строки в блоках сравнения переносятся по ширине, поэтому изменение видно без горизонтальной прокрутки.\n- Подсветка работает для всех `MODIFIED` и `RENAMED` изменений, а не только для функций и процедур, и автоматически\n  появляется во всех списках изменений: Working Tree, вкладка «Изменения» коммита, Revert, Sync, отчёты о выполнении.\n- В строке описания комментария теперь показываются оба значения (старое и новое); это также видно в матрице сравнения\n  схем.\n- Для `ADDED`/`DELETED` объектов сравнение старой и новой верси",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "type": "jar",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.9.26/VodianoyBase-1.9.26.jar",
+              "sha256": null,
+              "size": 24430700,
+              "entry": "VodianoyBase-1.9.26.jar"
+            }
+          ]
+        },
+        {
+          "version": "1.9.25",
+          "released_at": "2026-12-18T09:15:03Z",
+          "notes": "## Улучшение\n\n**Галочки изменений можно проставлять перетаскиванием.** В списке изменений рабочего дерева больше не нужно\nкликать каждую строку по отдельности.\n\n- Зажмите кнопку мыши на галочке и проведите вниз: все галочки по пути получат то же состояние, что и первая —\n  неотмеченные отметятся, а если начать с отмеченной, снимутся.\n- Работает в сгруппированном и плоском списке; заголовок группы тоже можно протянуть — выберутся или снимутся все\n  изменения этой группы.\n- Указатель может проходить по любой части строки, не только по самой галочке.\n- Обычный одиночный клик и управление с клавиатуры (Space) сохранены. Фильтр и свёрнутые группы учитываются:\n  меняются только строки, которые были под указателем.\n\n## Обновление\n\n`java -jar VodianoyBase-1.9.25.jar`, затем http://localhost:8765. Данные предыдущих версий подходят.\n\n---\n\n**Improvement (EN):** drag-to-select checkboxes in the Working Tree changes list: press on a checkbox and drag down —\nevery checkbox under the pointer (rows an",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "type": "jar",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.9.25/VodianoyBase-1.9.25.jar",
+              "sha256": null,
+              "size": 24429853,
+              "entry": "VodianoyBase-1.9.25.jar"
+            }
+          ]
+        },
+        {
+          "version": "1.9.24",
+          "released_at": "2026-12-18T08:35:44Z",
+          "notes": "## Новое\n\n**Amend HEAD — дополнить последний коммит.** В нижней панели рабочего дерева появилась кнопка **Amend HEAD…**.\nОна добавляет незакоммиченные изменения к последнему коммиту активного окружения, как `git commit --amend`, вместо\nсоздания нового коммита поверх него.\n\n- В окне можно изменить сообщение и описание коммита; автор сохраняется. Старое многострочное сообщение переносит\n  продолжение в описание.\n- Новый коммит получает того же родителя, новый снимок и **новый хеш**. Старый `HEAD` остаётся в истории как\n  брошенная ветка; другие окружения не меняются.\n- Если галочками отмечена только часть изменений рабочего дерева, к коммиту добавляются только они, остальные\n  остаются незакоммиченными.\n- UP/DOWN SQL нового коммита пересобирается по снимкам (родитель → изменённый снимок). Если SQL был отредактирован\n  вручную, кнопка Amend недоступна — сначала сбросьте правки. Amend работает только с текущим `HEAD`, не с\n  произвольным старым коммитом.\n- Если в рабочем дереве нечего доба",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "type": "jar",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.9.24/VodianoyBase-1.9.24.jar",
+              "sha256": null,
+              "size": 24429262,
+              "entry": "VodianoyBase-1.9.24.jar"
+            }
+          ]
+        },
+        {
+          "version": "1.9.23",
+          "released_at": "2026-12-18T07:33:22Z",
+          "notes": "## Улучшение\n\n**Жёсткий откат больше не предлагает выполнять взаимно погашающие SQL-изменения.** Если два коммита, например,\nсоздали и затем удалили одни и те же таблицы, итоговая схема уже совпадает со снимком выбранного коммита.\n\n- Окно отката показывает **«SQL не требуется»** вместо жёлтого предупреждения о потере данных и не открывает пустой\n  редактор скрипта.\n- После подтверждения меняется только `HEAD` (и очищается журнал DDL); база данных, таблицы и данные не затрагиваются.\n  Кнопка в таком окне называется **«Откатить без SQL»**.\n- Списки коммитов, уходящих из ветки и приходящих с целевой линии, остаются на месте. Коммиты остаются в истории.\n\nКак и в `git reset --hard`, результат — состояние выбранного коммита, а не «механическое» проигрывание всех\nпромежуточных изменений. Но для базы данных это делается только когда это безопасно: SQL должен быть сгенерирован\nпо снимкам схемы. Если в `down_sql`/`up_sql` есть пользовательские операции с данными (например, `UPDATE`), они\n**не пр",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "type": "jar",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.9.23/VodianoyBase-1.9.23.jar",
+              "sha256": null,
+              "size": 24425237,
+              "entry": "VodianoyBase-1.9.23.jar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tsarevna-cache",
+      "name": "TsarevnaCache",
+      "tagline": "Hazelcast cluster & memory inspector",
+      "repo": "artel-oss/TsarevnaCache",
+      "runtime": "jvm",
+      "preserve_files": [],
+      "default_args": [],
+      "versions": [
+        {
+          "version": "1.0.8",
+          "released_at": "2026-11-03T13:19:56Z",
+          "notes": "Standalone distribution of Hazelcast Inspector (TsarevnaCache) — backend and web UI in one jar.\n\n**Run:** unpack the archive, adjust `config/application.yml` (cluster members, admin password),\nthen start `HazelcastInspector.exe` (Windows, no cmd.exe needed), `bin\\start.bat` (Windows)\nor `bin/start.sh` (Linux/macOS). Requires Java 17+ (or a JRE unpacked into `jre/`).\nPut jars with your DTO classes into `lib/`.\n\n`HazelcastInspector-native.exe` is an optional drop-in replacement for `HazelcastInspector.exe`\n(17 KB, plain Win32 C launcher that also stops Java when the launcher is killed): rename it to\n`HazelcastInspector.exe` and put it into the unpacked folder.\n\nLicensed under the PolyForm Noncommercial License 1.0.0 — commercial use requires permission.\n\n\n**Full Changelog**: https://github.com/NoProblem2000/TsarevnaCache/commits/v1.0.8",
+          "artifacts": [
+            {
+              "os": "windows",
+              "arch": "x64",
+              "type": "zip",
+              "url": "https://github.com/artel-oss/TsarevnaCache/releases/download/v1.0.8/hazelcast-inspector-1.0.8-release.zip",
+              "sha256": null,
+              "size": 39430929,
+              "entry": "HazelcastInspector-native.exe"
+            }
+          ]
+        },
+        {
+          "version": "1.0.7",
+          "released_at": "2026-10-30T13:04:21Z",
+          "notes": "Standalone distribution of Hazelcast Inspector (TsarevnaCache) — backend and web UI in one jar.\n\n**Run:** unpack the archive, adjust `config/application.yml` (cluster members, admin password),\nthen start `HazelcastInspector.exe` (Windows, no cmd.exe needed), `bin\\start.bat` (Windows)\nor `bin/start.sh` (Linux/macOS). Requires Java 17+ (or a JRE unpacked into `jre/`).\nPut jars with your DTO classes into `lib/`.\n\n`HazelcastInspector-native.exe` is an optional drop-in replacement for `HazelcastInspector.exe`\n(17 KB, plain Win32 C launcher that also stops Java when the launcher is killed): rename it to\n`HazelcastInspector.exe` and put it into the unpacked folder.\n\nLicensed under the PolyForm Noncommercial License 1.0.0 — commercial use requires permission.\n\n\n**Full Changelog**: https://github.com/NoProblem2000/TsarevnaCache/commits/v1.0.7",
+          "artifacts": [
+            {
+              "os": "windows",
+              "arch": "x64",
+              "type": "zip",
+              "url": "https://github.com/artel-oss/TsarevnaCache/releases/download/v1.0.7/hazelcast-inspector-1.0.7-release.zip",
+              "sha256": null,
+              "size": 39357604,
+              "entry": "HazelcastInspector-native.exe"
+            }
+          ]
+        },
+        {
+          "version": "1.0.6",
+          "released_at": "2026-10-29T13:47:47Z",
+          "notes": "Standalone distribution of Hazelcast Inspector (TsarevnaCache) — backend and web UI in one jar.\n\n**Run:** unpack the archive, adjust `config/application.yml` (cluster members, admin password),\nthen start `HazelcastInspector.exe` (Windows, no cmd.exe needed), `bin\\start.bat` (Windows)\nor `bin/start.sh` (Linux/macOS). Requires Java 17+ (or a JRE unpacked into `jre/`).\nPut jars with your DTO classes into `lib/`.\n\n`HazelcastInspector-native.exe` is an optional drop-in replacement for `HazelcastInspector.exe`\n(17 KB, plain Win32 C launcher that also stops Java when the launcher is killed): rename it to\n`HazelcastInspector.exe` and put it into the unpacked folder.\n\nLicensed under the PolyForm Noncommercial License 1.0.0 — commercial use requires permission.\n\n\n**Full Changelog**: https://github.com/NoProblem2000/TsarevnaCache/commits/v1.0.6",
+          "artifacts": [
+            {
+              "os": "windows",
+              "arch": "x64",
+              "type": "zip",
+              "url": "https://github.com/artel-oss/TsarevnaCache/releases/download/v1.0.6/hazelcast-inspector-1.0.6-release.zip",
+              "sha256": null,
+              "size": 39340668,
+              "entry": "HazelcastInspector-native.exe"
+            }
+          ]
+        },
+        {
+          "version": "1.0.5",
+          "released_at": "2026-10-29T12:05:12Z",
+          "notes": "Standalone distribution of Hazelcast Inspector (TsarevnaCache) — backend and web UI in one jar.\n\n**Run:** unpack the archive, adjust `config/application.yml` (cluster members, admin password),\nthen start `HazelcastInspector.exe` (Windows, no cmd.exe needed), `bin\\start.bat` (Windows)\nor `bin/start.sh` (Linux/macOS). Requires Java 17+ (or a JRE unpacked into `jre/`).\nPut jars with your DTO classes into `lib/`.\n\n`HazelcastInspector-native.exe` is an optional drop-in replacement for `HazelcastInspector.exe`\n(17 KB, plain Win32 C launcher that also stops Java when the launcher is killed): rename it to\n`HazelcastInspector.exe` and put it into the unpacked folder.\n\nLicensed under the PolyForm Noncommercial License 1.0.0 — commercial use requires permission.\n\n\n**Full Changelog**: https://github.com/NoProblem2000/TsarevnaCache/commits/v1.0.5",
+          "artifacts": [
+            {
+              "os": "windows",
+              "arch": "x64",
+              "type": "zip",
+              "url": "https://github.com/artel-oss/TsarevnaCache/releases/download/v1.0.5/hazelcast-inspector-1.0.5-release.zip",
+              "sha256": null,
+              "size": 39321395,
+              "entry": "HazelcastInspector-native.exe"
+            }
+          ]
+        },
+        {
+          "version": "1.0.3",
+          "released_at": "2026-10-29T06:35:24Z",
+          "notes": "Standalone distribution of Hazelcast Inspector (TsarevnaCache) — backend and web UI in one jar.\n\n**Run:** unpack the archive, adjust `config/application.yml` (cluster members, admin password),\nthen start `HazelcastInspector.exe` (Windows, no cmd.exe needed), `bin\\start.bat` (Windows)\nor `bin/start.sh` (Linux/macOS). Requires Java 17+ (or a JRE unpacked into `jre/`).\nPut jars with your DTO classes into `lib/`.\n\n`HazelcastInspector-native.exe` is an optional drop-in replacement for `HazelcastInspector.exe`\n(17 KB, plain Win32 C launcher that also stops Java when the launcher is killed): rename it to\n`HazelcastInspector.exe` and put it into the unpacked folder.\n\nLicensed under the PolyForm Noncommercial License 1.0.0 — commercial use requires permission.\n\n\n**Full Changelog**: https://github.com/NoProblem2000/TsarevnaCache/commits/v1.0.3",
+          "artifacts": [
+            {
+              "os": "windows",
+              "arch": "x64",
+              "type": "zip",
+              "url": "https://github.com/artel-oss/TsarevnaCache/releases/download/v1.0.3/hazelcast-inspector-1.0.3-release.zip",
+              "sha256": null,
+              "size": 39259435,
+              "entry": "HazelcastInspector-native.exe"
+            }
+          ]
+        },
+        {
+          "version": "1.0.2",
+          "released_at": "2026-10-29T05:50:06Z",
+          "notes": "Standalone distribution of Hazelcast Inspector (TsarevnaCache) — backend and web UI in one jar.\n\n**Run:** unpack the archive, adjust `config/application.yml` (cluster members, admin password),\nthen start `HazelcastInspector.exe` (Windows, no cmd.exe needed), `bin\\start.bat` (Windows)\nor `bin/start.sh` (Linux/macOS). Requires Java 17+ (or a JRE unpacked into `jre/`).\nPut jars with your DTO classes into `lib/`.\n\n`HazelcastInspector-native.exe` is an optional drop-in replacement for `HazelcastInspector.exe`\n(17 KB, plain Win32 C launcher that also stops Java when the launcher is killed): rename it to\n`HazelcastInspector.exe` and put it into the unpacked folder.\n\nLicensed under the PolyForm Noncommercial License 1.0.0 — commercial use requires permission.\n\n\n**Full Changelog**: https://github.com/NoProblem2000/TsarevnaCache/commits/v1.0.2",
+          "artifacts": [
+            {
+              "os": "windows",
+              "arch": "x64",
+              "type": "zip",
+              "url": "https://github.com/artel-oss/TsarevnaCache/releases/download/v1.0.2/hazelcast-inspector-1.0.2-release.zip",
+              "sha256": null,
+              "size": 39228665,
+              "entry": "HazelcastInspector-native.exe"
+            }
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "released_at": "2026-10-28T12:57:20Z",
+          "notes": "Standalone distribution of Hazelcast Inspector (TsarevnaCache) — backend and web UI in one jar.\n\n**Run:** unpack the archive, adjust `config/application.yml` (cluster members, admin password),\nthen start `HazelcastInspector.exe` (Windows, no cmd.exe needed), `bin\\start.bat` (Windows)\nor `bin/start.sh` (Linux/macOS). Requires Java 17+ (or a JRE unpacked into `jre/`).\nPut jars with your DTO classes into `lib/`.\n\n`HazelcastInspector-native.exe` is an optional drop-in replacement for `HazelcastInspector.exe`\n(17 KB, plain Win32 C launcher that also stops Java when the launcher is killed): rename it to\n`HazelcastInspector.exe` and put it into the unpacked folder.\n\nLicensed under the PolyForm Noncommercial License 1.0.0 — commercial use requires permission.\n\n\n**Full Changelog**: https://github.com/NoProblem2000/TsarevnaCache/commits/v1.0.1",
+          "artifacts": [
+            {
+              "os": "windows",
+              "arch": "x64",
+              "type": "zip",
+              "url": "https://github.com/artel-oss/TsarevnaCache/releases/download/v1.0.1/hazelcast-inspector-1.0.1-release.zip",
+              "sha256": null,
+              "size": 39159241,
+              "entry": "HazelcastInspector-native.exe"
+            }
+          ]
+        },
+        {
+          "version": "1.0.0",
+          "released_at": "2026-10-28T08:57:21Z",
+          "notes": "Standalone distribution of Hazelcast Inspector (TsarevnaCache) — backend and web UI in one jar.\n\n**Run:** unpack the archive, adjust `config/application.yml` (cluster members, admin password),\nthen start `bin/start.sh` (Linux/macOS) or `bin\\start.bat` (Windows). Requires Java 17+.\nPut jars with your DTO classes into `lib/`.\n\nLicensed under the PolyForm Noncommercial License 1.0.0 — commercial use requires permission.\n\n\n**Full Changelog**: https://github.com/NoProblem2000/TsarevnaCache/commits/v1.0.0",
+          "artifacts": [
+            {
+              "os": "windows",
+              "arch": "x64",
+              "type": "zip",
+              "url": "https://github.com/artel-oss/TsarevnaCache/releases/download/v1.0.0/hazelcast-inspector-1.0.0-release.zip",
+              "sha256": null,
+              "size": 39126142,
+              "entry": "HazelcastInspector-native.exe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "poludnitsa-ma",
+      "name": "PoludnitsaMA",
+      "tagline": "JVM memory & leak inspector",
+      "repo": "artel-oss/PoludnitsaMA",
+      "runtime": "jvm",
+      "preserve_files": [],
+      "default_args": [],
+      "versions": [
+        {
+          "version": "0.1.0-build.3",
+          "released_at": "2026-11-01T17:15:09Z",
+          "notes": "JVM Memory & Leak Inspector **0.1.0-SNAPSHOT**, commit `c6e5e46a` (`release`).\n\n**Скачать:** [jvm-memory-inspector-release.zip](https://github.com/NoProblem2000/PoludnitsaMA/releases/download/v0.1.0-build.3/jvm-memory-inspector-release.zip)\n— jar с UI, `start-inspector.sh` / `start-inspector.bat`, LICENSE, NOTICE, README.md.\nТолько jar: [jvm-memory-inspector-release.jar](https://github.com/NoProblem2000/PoludnitsaMA/releases/download/v0.1.0-build.3/jvm-memory-inspector-release.jar).\nПоследний релиз всегда: https://github.com/NoProblem2000/PoludnitsaMA/releases/latest/download/jvm-memory-inspector-release.zip\n\n```\nunzip jvm-memory-inspector-release.zip && cd jvm-memory-inspector-*/ && ./start-inspector.sh\n```\nНужна Java 17+ (JDK с модулем jdk.attach), UI — http://127.0.0.1:8080. Контрольные суммы — SHA256SUMS.",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "type": "jar",
+              "url": "https://github.com/artel-oss/PoludnitsaMA/releases/download/v0.1.0-build.3/jvm-memory-inspector-release.jar",
+              "sha256": null,
+              "size": 36388499,
+              "entry": "jvm-memory-inspector-release.jar"
+            }
+          ]
+        },
+        {
+          "version": "0.1.0-build.2",
+          "released_at": "2026-11-01T16:42:39Z",
+          "notes": "JVM Memory & Leak Inspector **0.1.0-SNAPSHOT**, commit `f6cbda83` (`release`).\n\n**Скачать:** [jvm-memory-inspector-release.zip](https://github.com/NoProblem2000/PoludnitsaMA/releases/download/v0.1.0-build.2/jvm-memory-inspector-release.zip)\n— jar с UI, `start-inspector.sh` / `start-inspector.bat`, LICENSE, NOTICE, README.md.\nТолько jar: [jvm-memory-inspector-release.jar](https://github.com/NoProblem2000/PoludnitsaMA/releases/download/v0.1.0-build.2/jvm-memory-inspector-release.jar).\nПоследний релиз всегда: https://github.com/NoProblem2000/PoludnitsaMA/releases/latest/download/jvm-memory-inspector-release.zip\n\n```\nunzip jvm-memory-inspector-release.zip && cd jvm-memory-inspector-*/ && ./start-inspector.sh\n```\nНужна Java 17+ (JDK с модулем jdk.attach), UI — http://127.0.0.1:8080. Контрольные суммы — SHA256SUMS.",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "type": "jar",
+              "url": "https://github.com/artel-oss/PoludnitsaMA/releases/download/v0.1.0-build.2/jvm-memory-inspector-release.jar",
+              "sha256": null,
+              "size": 36355809,
+              "entry": "jvm-memory-inspector-release.jar"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
