@@ -9,25 +9,42 @@
 
 ---
 
-## 🛠️ Artel Arsenal
+## 📦 Install Everything in One Place
 
-| Project | Stack | Purpose | Repository |
-| :--- | :--- | :--- | :--- |
-| **Artel Launcher** | `Rust` / `Tauri v2` | Unified launcher, offline mirror & signed auto-updater for all Artel tools | [artel-launcher](https://github.com/artel-oss/artel-launcher) |
-| **Artel VodianoyBase** | `Java 17` / `Spring` / `UI` | Git-like version control for PostgreSQL schemas (`_pgvc`, graph, diffs, offline bundles) | [VodianoyBase](https://github.com/artel-oss/VodianoyBase) |
-| **Artel TsarevnaCache** | `Java` | Hazelcast cluster & memory inspector | [TsarevnaCache](https://github.com/artel-oss/TsarevnaCache) |
-| **Artel PoludnitsaMA** | `Java` | JVM memory & leak inspector | [PoludnitsaMA](https://github.com/artel-oss/PoludnitsaMA) |
-| **Artel Gorynych** | `Rust` / `Tauri` | Git client with commit graph *(migration planned)* | *In progress* |
+Download **[Artel Launcher](https://github.com/artel-oss/artel-launcher/releases/latest)** — one desktop app to install, update, roll back, start, and stop all Artel tools.
+
+- Works **online** via a single static `registry.json` feed (no GitHub API rate limits).
+- Works **offline / behind corporate proxies**: export a self-contained mirror folder (with SHA-256 digests and signed launcher updates) and point **Settings → Sources** at your internal HTTP server or local/SMB share.
+- Launcher self-updates are verified with **Ed25519** signatures via `tauri-plugin-updater`.
 
 ---
 
-## 📦 Install Everything in One Place
+## 🛠️ Artel Arsenal
 
-Download **[Artel Launcher](https://github.com/artel-oss/artel-launcher/releases/latest)** to install, update, and manage all Artel tools (supports online GitHub feed, internal HTTP mirrors, and offline air-gapped folders).
+| Project | Stack | Purpose | Links |
+| :--- | :--- | :--- | :--- |
+| **Artel Launcher** | `Rust` / `Tauri v2` | Unified launcher, offline mirror & signed auto-updater | [Repo](https://github.com/artel-oss/artel-launcher) · [Releases](https://github.com/artel-oss/artel-launcher/releases/latest) |
+| **Artel VodianoyBase** | `Java 17` / `Spring` / `UI` | Git-like version control for PostgreSQL schemas (`_pgvc`, graph, diffs, offline bundles) | [Repo](https://github.com/artel-oss/VodianoyBase) · [Releases](https://github.com/artel-oss/VodianoyBase/releases/latest) |
+| **Artel TsarevnaCache** | `Java` | Hazelcast cluster & memory inspector | [Repo](https://github.com/artel-oss/TsarevnaCache) · [Releases](https://github.com/artel-oss/TsarevnaCache/releases/latest) |
+| **Artel PoludnitsaMA** | `Java` | JVM memory & leak inspector | [Repo](https://github.com/artel-oss/PoludnitsaMA) · [Releases](https://github.com/artel-oss/PoludnitsaMA/releases/latest) |
+| **Artel Gorynych** | `Rust` / `Tauri` | Git client with commit graph *(migration planned)* | *Planned* |
+
+---
 
 ## 📜 Principles
 
 1. **No Paywalled Buttons** — free and open source (`Apache-2.0`).
 2. **Local-First & Offline-Ready** — no forced cloud accounts, no telemetry, corporate mirror support.
-3. **Right Tool for the Job** — native Rust/Tauri where performance and tiny footprint matter, self-contained JVM bundles where the Java ecosystem wins.
-4. **Strict Ecosystem Contract** — see [ECOSYSTEM_RULES.md](https://github.com/artel-oss/.github/blob/main/ECOSYSTEM_RULES.md).
+3. **Right Tool for the Job** — native Rust/Tauri where footprint and startup speed matter, self-contained JVM bundles where the Java ecosystem wins.
+4. **Strict Ecosystem Contract** — all repos follow [ECOSYSTEM_RULES.md](https://github.com/artel-oss/.github/blob/main/ECOSYSTEM_RULES.md) and validate releases via `validate-release.yml@v1`.
+
+<details>
+<summary><b>🇷🇺 Коротко на русском</b></summary>
+
+**Artel OSS** — набор бесплатных open-source инструментов для разработки и работы с БД (`Apache-2.0`, без подписок, телеметрии и обязательного облака).
+
+- Скачивайте и обновляйте все инструменты через **[Artel Launcher](https://github.com/artel-oss/artel-launcher/releases/latest)**.
+- Поддерживаются закрытые корп-сети: экспорт офлайн-зеркала (`registry.json` + архивы + SHA-256 + `launcher/latest.json`) и работа через внутренний HTTP или локальную/SMB-папку.
+- Единые правила для всех репозиториев и ИИ-агентов: [ECOSYSTEM_RULES.md](https://github.com/artel-oss/.github/blob/main/ECOSYSTEM_RULES.md).
+
+</details>
