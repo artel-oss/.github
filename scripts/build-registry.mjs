@@ -74,7 +74,7 @@ async function buildApp(app) {
       versions.push({
         version: manifest.version || rel.tag_name.replace(/^v/, ""),
         released_at: manifest.released_at || rel.published_at || rel.created_at,
-        notes: manifest.notes || (rel.body || "").slice(0, 1000),
+        notes: manifest.notes || (rel.body || "").trim().slice(0, 8000),
         artifacts: manifest.artifacts || [],
       });
       continue;
@@ -85,7 +85,7 @@ async function buildApp(app) {
       versions.push({
         version: rel.tag_name.replace(/^v/, ""),
         released_at: rel.published_at || rel.created_at,
-        notes: (rel.body || "").trim().slice(0, 1000),
+        notes: (rel.body || "").trim().slice(0, 8000),
         artifacts,
       });
     }
