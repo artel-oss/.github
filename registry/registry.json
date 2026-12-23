@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T09:46:11.289Z",
+  "generated_at": "2026-12-23T11:58:55.985Z",
   "apps": [
     {
       "id": "vodianoy-base",
@@ -15,6 +15,49 @@
       "health_url": "http://127.0.0.1:8765",
       "versions": [
         {
+          "version": "1.10.7",
+          "released_at": "2026-12-23T11:57:01Z",
+          "notes": "## Релизный контракт Artel OSS\n\n**Artel VodianoyBase** — теперь продукт и в интерфейсе, и в окне «О проекте», и в документации, и в заголовках релизов\nносит обязательный префикс `Artel`. Внутренние идентификаторы и совместимость сохранены.\n\n### Новые имена артефактов\n\nВ этом релизе изменились имена файлов (старые релизы остаются доступны):\n\n- `vodianoy-base-1.10.7.jar` и `vodianoy-base-1.10.7.jar.sha256` — универсальный jar для Java 17+;\n- `vodianoy-base-1.10.7-windows-x64.zip` и `.sha256` — portable для Windows;\n- `vodianoy-base-1.10.7-linux-x64.tar.gz` и `.sha256` — portable для Linux;\n- `vodianoy-base-1.10.7-macos-arm64.tar.gz` и `.sha256` — portable для macOS.\n\nВнутри архивов исполняемые файлы по-прежнему называются `VodianoyBase.exe`, `VodianoyBase` и `VodianoyBase.app`.\n\n### Манифест и проверка\n\n- В релиз добавлен **`artel-manifest.json`** по Artel Registry & Release Manifest Spec v1: id `vodianoy-base`,\n  отображаемое имя `Artel VodianoyBase`, версия, дата, заметки и все четыре артефакта с URL, размером, SHA-256 и\n  путём запуска. Он предназначен для Artel Launcher и реестра.\n- Release workflow сам собирает ассеты, генерирует манифест, публикует релиз с заголовком\n  `Artel VodianoyBase v1.10.7` и после публикации запускает общую проверку\n  `artel-oss/.github/.github/workflows/validate-release.yml@v1` с требованием манифеста.\n- Для тегов теперь обязательны непустые release notes.\n- `NOTICE` обновлён: `Artel VodianoyBase`, `Copyright 2026 Artel OSS (https://github.com/artel-oss)`;\n  `/api/about` возвращает то же имя, copyright и репозиторий Artel OSS.\n\n### Проверка\n\n- Полный Java suite на PG17: **259 тестов, 0 падений, 1 пропущен**; `tsc --noEmit`.\n- Maven собирает `vodianoy-base-1.10.7.jar`; локальная Windows portable-сборка создаёт\n  `vodianoy-base-1.10.7-windows-x64.zip` с `.sha256`.\n- Манифест проверен тестовым запуском: четыре артефакта, корректные URL, размеры, SHA-256 и `entry`;\n  release workflow проверяет манифест после публикации.\n\n---\n\n**EN summary:** Artel VodianoyBase now uses the required `Artel` display name, kebab-case `vodianoy-base-*` artifact\nnames, an `artel-manifest.json` for Artel Launcher, the Artel OSS copyright NOTICE and post-publish release-contract\nvalidation in the same GitHub Actions run.",
+          "artifacts": [
+            {
+              "os": "windows",
+              "arch": "x64",
+              "type": "zip",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.7/vodianoy-base-1.10.7-windows-x64.zip",
+              "sha256": "dae99d1922f10a61d5ec6d9e33f0502a981803998f947edbef192c5664b05769",
+              "size": 56296713,
+              "entry": "VodianoyBase/VodianoyBase.exe"
+            },
+            {
+              "os": "linux",
+              "arch": "x64",
+              "type": "tar.gz",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.7/vodianoy-base-1.10.7-linux-x64.tar.gz",
+              "sha256": "9c28f9b8c0d30cdd1ce3c89ec0dbbd7310ad957d806527333704f97f3fd8ed1d",
+              "size": 60081927,
+              "entry": "VodianoyBase/bin/VodianoyBase"
+            },
+            {
+              "os": "macos",
+              "arch": "arm64",
+              "type": "tar.gz",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.7/vodianoy-base-1.10.7-macos-arm64.tar.gz",
+              "sha256": "b55b584de5399e3d2bc9c88ae3426ad69aacec60e217c1277072b5cd6f961d02",
+              "size": 55864787,
+              "entry": "VodianoyBase.app/Contents/MacOS/VodianoyBase"
+            },
+            {
+              "os": "any",
+              "arch": "any",
+              "type": "jar",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.7/vodianoy-base-1.10.7.jar",
+              "sha256": "1b63f0ef5ea9d74070c87593f663836218a72e9abb6ed0a4e025cb0d977146a7",
+              "size": 24458444,
+              "entry": "vodianoy-base-1.10.7.jar"
+            }
+          ]
+        },
+        {
           "version": "1.10.6",
           "released_at": "2026-12-23T09:33:17Z",
           "notes": "## Улучшение\n\n**Синхронизация больше не вкладывает окно привязки внутрь себя.** Когда для выбранной цели нужна привязка или\nслияние разошедшихся историй, окно **Sync / Push to Env** переключается в отдельный режим целиком:\n\n- заголовок и подзаголовок меняются на «Слить историю … в …» (или «Привязать … к истории …», если у цели ещё нет\n  собственной истории);\n- в теле остаются выбор источника/цели и форма выбора коммита с предпросмотром различий;\n- список коммитов к накату, общий diff схемы, поле «До коммита» и чекбоксы наката скрываются;\n- в нижней панели остаётся только **Закрыть** — действие слияния находится в самой форме;\n- если выбрать другую цель или источник и привязка больше не нужна, окно возвращается к обычной синхронизации.\n\nЗаодно убраны звёздочки разметки, которые могли отображаться в тексте вводного абзаца слияния.\n\n## Обновление\n\n`java -jar VodianoyBase-1.10.6.jar` или portable-архив `VodianoyBase-1.10.6-<platform>-<arch>.zip|.tar.gz`.\nДанные предыдущих версий подходят.\n\n---\n\n**Improvement (EN):** when the chosen target requires linking/merging, the Sync / Push window now switches entirely to\nlink/merge mode — dynamic title/subtitle, only source/target selectors and the link form with its difference preview,\nno push commit list, general schema diff, \"Up to commit\" or push checkboxes. The footer has only Close; changing the\nselection switches back to ordinary sync when appropriate.",
@@ -24,7 +67,7 @@
               "arch": "x64",
               "type": "tar.gz",
               "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.6/VodianoyBase-1.10.6-linux-x64.tar.gz",
-              "sha256": null,
+              "sha256": "a8e289dad6ab2d744b7ecf8600341aaa37cf7d7eb954897747e0dd6d74481f5c",
               "size": 60080294,
               "entry": "VodianoyBase/bin/VodianoyBase"
             },
@@ -33,7 +76,7 @@
               "arch": "arm64",
               "type": "tar.gz",
               "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.6/VodianoyBase-1.10.6-macos-arm64.tar.gz",
-              "sha256": null,
+              "sha256": "b078e1b4c301c1890dc7e661e39af5a8d93f8774125c36020db9f4c0b41161c6",
               "size": 55864467,
               "entry": "VodianoyBase.app/Contents/MacOS/VodianoyBase"
             },
@@ -42,7 +85,7 @@
               "arch": "x64",
               "type": "zip",
               "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.6/VodianoyBase-1.10.6-windows-x64.zip",
-              "sha256": null,
+              "sha256": "4be5785b0f087e0abb809a12ad9592d01a04d454df4887d532a882cfb25dd390",
               "size": 56296437,
               "entry": "VodianoyBase/VodianoyBase.exe"
             },
@@ -51,7 +94,7 @@
               "arch": "any",
               "type": "jar",
               "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.6/VodianoyBase-1.10.6.jar",
-              "sha256": null,
+              "sha256": "74e60ac77d8f85ac3124abd817aa0b5036b81e3cc1090db490634ff455f27f88",
               "size": 24458300,
               "entry": "VodianoyBase-1.10.6.jar"
             }
@@ -67,7 +110,7 @@
               "arch": "x64",
               "type": "tar.gz",
               "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.5/VodianoyBase-1.10.5-linux-x64.tar.gz",
-              "sha256": null,
+              "sha256": "828efa5d27cec2de004c29ab1188d2fb44a228f2aec191f3a36bb373cddf4593",
               "size": 60076987,
               "entry": "VodianoyBase/bin/VodianoyBase"
             },
@@ -76,7 +119,7 @@
               "arch": "arm64",
               "type": "tar.gz",
               "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.5/VodianoyBase-1.10.5-macos-arm64.tar.gz",
-              "sha256": null,
+              "sha256": "34432f04b29e75ddfe9012e715a1787b49d07353e9e621b10189ee192462c445",
               "size": 55864490,
               "entry": "VodianoyBase.app/Contents/MacOS/VodianoyBase"
             },
@@ -85,7 +128,7 @@
               "arch": "x64",
               "type": "zip",
               "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.5/VodianoyBase-1.10.5-windows-x64.zip",
-              "sha256": null,
+              "sha256": "5ec68a24e7d96b9481c9ebae39e84cd1c3c9bd5700733f51fbad521a97e32c7a",
               "size": 56296420,
               "entry": "VodianoyBase/VodianoyBase.exe"
             },
@@ -94,7 +137,7 @@
               "arch": "any",
               "type": "jar",
               "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.5/VodianoyBase-1.10.5.jar",
-              "sha256": null,
+              "sha256": "9a1f231177ebdfab1604d35051653fd6e709fc629d7b59e992bfe88b1b0c02b2",
               "size": 24458121,
               "entry": "VodianoyBase-1.10.5.jar"
             }
@@ -110,7 +153,7 @@
               "arch": "x64",
               "type": "tar.gz",
               "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.4/VodianoyBase-1.10.4-linux-x64.tar.gz",
-              "sha256": null,
+              "sha256": "e44d7651673276e31fdc801da0a961fce23232eebc0ee23c3fb331ae92642926",
               "size": 60078682,
               "entry": "VodianoyBase/bin/VodianoyBase"
             },
@@ -119,7 +162,7 @@
               "arch": "arm64",
               "type": "tar.gz",
               "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.4/VodianoyBase-1.10.4-macos-arm64.tar.gz",
-              "sha256": null,
+              "sha256": "571f9fab1050cc6cf2baa770a076c1945630d3828803af88431b90958873a649",
               "size": 55858126,
               "entry": "VodianoyBase.app/Contents/MacOS/VodianoyBase"
             },
@@ -128,7 +171,7 @@
               "arch": "x64",
               "type": "zip",
               "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.4/VodianoyBase-1.10.4-windows-x64.zip",
-              "sha256": null,
+              "sha256": "5d87d0337a18d0a1510502ac201bab1f8b706e9e5b1b6a3be368b0283428011e",
               "size": 56289050,
               "entry": "VodianoyBase/VodianoyBase.exe"
             },
@@ -137,7 +180,7 @@
               "arch": "any",
               "type": "jar",
               "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.4/VodianoyBase-1.10.4.jar",
-              "sha256": null,
+              "sha256": "6074eb45c49252814a95b3897e911b2cbc801c2ffbdd234235c4f1ef76f7b382",
               "size": 24452463,
               "entry": "VodianoyBase-1.10.4.jar"
             }
@@ -153,7 +196,7 @@
               "arch": "x64",
               "type": "tar.gz",
               "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.3/VodianoyBase-1.10.3-linux-x64.tar.gz",
-              "sha256": null,
+              "sha256": "1f27367a3ea00fe4f4eb6b57f4acd53ba3555b54f98ea232aa14313038439dbe",
               "size": 60075690,
               "entry": "VodianoyBase/bin/VodianoyBase"
             },
@@ -162,7 +205,7 @@
               "arch": "arm64",
               "type": "tar.gz",
               "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.3/VodianoyBase-1.10.3-macos-arm64.tar.gz",
-              "sha256": null,
+              "sha256": "5b2753939a6588095330efc09cd4ae64b9a562860b0b49c86eaaa2cf617c4e91",
               "size": 55857449,
               "entry": "VodianoyBase.app/Contents/MacOS/VodianoyBase"
             },
@@ -171,7 +214,7 @@
               "arch": "x64",
               "type": "zip",
               "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.3/VodianoyBase-1.10.3-windows-x64.zip",
-              "sha256": null,
+              "sha256": "83b519d3116381a97afd10c547d6c0466aebccb76874e254b833f2d2eccb20b1",
               "size": 56288457,
               "entry": "VodianoyBase/VodianoyBase.exe"
             },
@@ -180,7 +223,7 @@
               "arch": "any",
               "type": "jar",
               "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.3/VodianoyBase-1.10.3.jar",
-              "sha256": null,
+              "sha256": "51e9b116b8e806686f0dc1e2c6e42d52a08344dc3a829fcb06d07f58093693c5",
               "size": 24451869,
               "entry": "VodianoyBase-1.10.3.jar"
             }
@@ -196,7 +239,7 @@
               "arch": "x64",
               "type": "tar.gz",
               "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.2/VodianoyBase-1.10.2-linux-x64.tar.gz",
-              "sha256": null,
+              "sha256": "9463b096b8187ff91eef7f36750ae2946676ce5a9b7a96c22437ec77008daa6c",
               "size": 60073825,
               "entry": "VodianoyBase/bin/VodianoyBase"
             },
@@ -205,7 +248,7 @@
               "arch": "arm64",
               "type": "tar.gz",
               "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.2/VodianoyBase-1.10.2-macos-arm64.tar.gz",
-              "sha256": null,
+              "sha256": "2147a28e442ba54f86b5070bda13a4035b761c01450ab88305e4a5c0421f8a7a",
               "size": 55854448,
               "entry": "VodianoyBase.app/Contents/MacOS/VodianoyBase"
             },
@@ -214,7 +257,7 @@
               "arch": "x64",
               "type": "zip",
               "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.2/VodianoyBase-1.10.2-windows-x64.zip",
-              "sha256": null,
+              "sha256": "41f238b1bf481ffb6c2c4105aebb5d19cd726112df0a99fcb5c4ad6cdca83818",
               "size": 56285635,
               "entry": "VodianoyBase/VodianoyBase.exe"
             },
@@ -223,7 +266,7 @@
               "arch": "any",
               "type": "jar",
               "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.2/VodianoyBase-1.10.2.jar",
-              "sha256": null,
+              "sha256": "734bffe212760854b36ad8f4a22879074b80ae7c18449b9f9d60a05f440bdf68",
               "size": 24447962,
               "entry": "VodianoyBase-1.10.2.jar"
             }
@@ -239,7 +282,7 @@
               "arch": "any",
               "type": "jar",
               "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.1/VodianoyBase-1.10.1.jar",
-              "sha256": null,
+              "sha256": "cfa67b5c41ceed04db76fca4d9d80ad89fa8ded4186edf3db97e877990b1575b",
               "size": 24447102,
               "entry": "VodianoyBase-1.10.1.jar"
             }
@@ -255,7 +298,7 @@
               "arch": "any",
               "type": "jar",
               "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.0/VodianoyBase-1.10.0.jar",
-              "sha256": null,
+              "sha256": "bcfdb2e345c2c8d8929d8347c66ee406f3876b1185494d268cb0bf6e60bd6448",
               "size": 24430698,
               "entry": "VodianoyBase-1.10.0.jar"
             }
@@ -271,7 +314,7 @@
               "arch": "any",
               "type": "jar",
               "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.9.26/VodianoyBase-1.9.26.jar",
-              "sha256": null,
+              "sha256": "c61723a2934c30248b88bff911544bef6a4e6c53eab7d08976baa182afbde8f0",
               "size": 24430700,
               "entry": "VodianoyBase-1.9.26.jar"
             }
@@ -287,25 +330,9 @@
               "arch": "any",
               "type": "jar",
               "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.9.25/VodianoyBase-1.9.25.jar",
-              "sha256": null,
+              "sha256": "905905bd6d8b0d477cd8492e5073a9b80380bed7e74502801935a3969fb5928e",
               "size": 24429853,
               "entry": "VodianoyBase-1.9.25.jar"
-            }
-          ]
-        },
-        {
-          "version": "1.9.24",
-          "released_at": "2026-12-18T08:35:44Z",
-          "notes": "## Новое\n\n**Amend HEAD — дополнить последний коммит.** В нижней панели рабочего дерева появилась кнопка **Amend HEAD…**.\nОна добавляет незакоммиченные изменения к последнему коммиту активного окружения, как `git commit --amend`, вместо\nсоздания нового коммита поверх него.\n\n- В окне можно изменить сообщение и описание коммита; автор сохраняется. Старое многострочное сообщение переносит\n  продолжение в описание.\n- Новый коммит получает того же родителя, новый снимок и **новый хеш**. Старый `HEAD` остаётся в истории как\n  брошенная ветка; другие окружения не меняются.\n- Если галочками отмечена только часть изменений рабочего дерева, к коммиту добавляются только они, остальные\n  остаются незакоммиченными.\n- UP/DOWN SQL нового коммита пересобирается по снимкам (родитель → изменённый снимок). Если SQL был отредактирован\n  вручную, кнопка Amend недоступна — сначала сбросьте правки. Amend работает только с текущим `HEAD`, не с\n  произвольным старым коммитом.\n- Если в рабочем дереве нечего добавлять или `HEAD` успел сдвинуться, операция отклоняется без изменений истории.\n\n## Обновление\n\n`java -jar VodianoyBase-1.9.24.jar`, затем http://localhost:8765. Данные предыдущих версий подходят.\n\n---\n\n**New (EN):** **Amend HEAD…** in the Working Tree footer adds all — or only the selected — uncommitted changes to\nthe last commit of the active environment. The message/description can be edited, the author is preserved, the new\ncommit keeps the same parent and gets a new hash; the old HEAD stays in history as an abandoned branch and other\nenvironments are untouched. SQL is regenerated from snapshots, so the button is disabled while SQL has manual edits.",
-          "artifacts": [
-            {
-              "os": "any",
-              "arch": "any",
-              "type": "jar",
-              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.9.24/VodianoyBase-1.9.24.jar",
-              "sha256": null,
-              "size": 24429262,
-              "entry": "VodianoyBase-1.9.24.jar"
             }
           ]
         }
@@ -330,7 +357,7 @@
               "arch": "x64",
               "type": "zip",
               "url": "https://github.com/artel-oss/TsarevnaCache/releases/download/v1.0.8/hazelcast-inspector-1.0.8-release.zip",
-              "sha256": null,
+              "sha256": "e4db34d2aff72a636cb56d3af0546bef26b44ea5bd1cb3920b0b24e9889bc982",
               "size": 39430929,
               "entry": "HazelcastInspector-native.exe"
             }
@@ -346,7 +373,7 @@
               "arch": "x64",
               "type": "zip",
               "url": "https://github.com/artel-oss/TsarevnaCache/releases/download/v1.0.7/hazelcast-inspector-1.0.7-release.zip",
-              "sha256": null,
+              "sha256": "f5b9abcb0d9d2f0e8a654d5a050fc63e90bbd89d4cbb6999c905555b39af552d",
               "size": 39357604,
               "entry": "HazelcastInspector-native.exe"
             }
@@ -362,7 +389,7 @@
               "arch": "x64",
               "type": "zip",
               "url": "https://github.com/artel-oss/TsarevnaCache/releases/download/v1.0.6/hazelcast-inspector-1.0.6-release.zip",
-              "sha256": null,
+              "sha256": "7d2b674eebb85b9551d2884e1b6815ff204aaca48972e175e0ab06c696159c62",
               "size": 39340668,
               "entry": "HazelcastInspector-native.exe"
             }
@@ -378,7 +405,7 @@
               "arch": "x64",
               "type": "zip",
               "url": "https://github.com/artel-oss/TsarevnaCache/releases/download/v1.0.5/hazelcast-inspector-1.0.5-release.zip",
-              "sha256": null,
+              "sha256": "870737fb1571f96c1b375962d1e8e4fc66a80bda6eb4b34fb074ca08aba8bdc4",
               "size": 39321395,
               "entry": "HazelcastInspector-native.exe"
             }
@@ -394,7 +421,7 @@
               "arch": "x64",
               "type": "zip",
               "url": "https://github.com/artel-oss/TsarevnaCache/releases/download/v1.0.3/hazelcast-inspector-1.0.3-release.zip",
-              "sha256": null,
+              "sha256": "32612858091272d19504672a30d093de8cb18c3ed3f67cfb0c76e17694c5bc8b",
               "size": 39259435,
               "entry": "HazelcastInspector-native.exe"
             }
@@ -410,7 +437,7 @@
               "arch": "x64",
               "type": "zip",
               "url": "https://github.com/artel-oss/TsarevnaCache/releases/download/v1.0.2/hazelcast-inspector-1.0.2-release.zip",
-              "sha256": null,
+              "sha256": "7ee4e9efe00cef64ca77910eb822de5fa5f2026663a1a4869ee8c06400e670d3",
               "size": 39228665,
               "entry": "HazelcastInspector-native.exe"
             }
@@ -426,7 +453,7 @@
               "arch": "x64",
               "type": "zip",
               "url": "https://github.com/artel-oss/TsarevnaCache/releases/download/v1.0.1/hazelcast-inspector-1.0.1-release.zip",
-              "sha256": null,
+              "sha256": "b2364c641fa46a2af84581c9f52cddb972eec1931ac557a70c04ff9d914a41c0",
               "size": 39159241,
               "entry": "HazelcastInspector-native.exe"
             }
@@ -442,7 +469,7 @@
               "arch": "x64",
               "type": "zip",
               "url": "https://github.com/artel-oss/TsarevnaCache/releases/download/v1.0.0/hazelcast-inspector-1.0.0-release.zip",
-              "sha256": null,
+              "sha256": "b3c114e04121c368f6594dc0f278cf33c35ff7f952fb0f65711e443a3174221a",
               "size": 39126142,
               "entry": "HazelcastInspector-native.exe"
             }
@@ -469,7 +496,7 @@
               "arch": "any",
               "type": "jar",
               "url": "https://github.com/artel-oss/PoludnitsaMA/releases/download/v0.1.0-build.3/jvm-memory-inspector-release.jar",
-              "sha256": null,
+              "sha256": "740cd2b509b84edcae33203c9a52fbc82749307ef35346d0f11a02f42727dfe5",
               "size": 36388499,
               "entry": "jvm-memory-inspector-release.jar"
             }
@@ -485,7 +512,7 @@
               "arch": "any",
               "type": "jar",
               "url": "https://github.com/artel-oss/PoludnitsaMA/releases/download/v0.1.0-build.2/jvm-memory-inspector-release.jar",
-              "sha256": null,
+              "sha256": "0edf9ed1383ca3f35c6dc6981fc1bca2500bb040aba74b00270c481a8e8cbe86",
               "size": 36355809,
               "entry": "jvm-memory-inspector-release.jar"
             }
