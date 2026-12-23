@@ -48,12 +48,16 @@ function inferArtifacts(app, release) {
     }
 
     if (os && arch && type && entry) {
+      const sha256 =
+        typeof a.digest === "string" && a.digest.startsWith("sha256:")
+          ? a.digest.slice(7).toLowerCase()
+          : null;
       artifacts.push({
         os,
         arch,
         type,
         url: a.browser_download_url,
-        sha256: null,
+        sha256,
         size: a.size,
         entry,
       });
