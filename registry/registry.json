@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T11:58:55.985Z",
+  "generated_at": "2026-12-23T17:09:30.390Z",
   "apps": [
     {
       "id": "vodianoy-base",
@@ -16,7 +16,7 @@
       "versions": [
         {
           "version": "1.10.7",
-          "released_at": "2026-12-23T11:57:01Z",
+          "released_at": "2026-12-23T12:22:14Z",
           "notes": "## Релизный контракт Artel OSS\n\n**Artel VodianoyBase** — теперь продукт и в интерфейсе, и в окне «О проекте», и в документации, и в заголовках релизов\nносит обязательный префикс `Artel`. Внутренние идентификаторы и совместимость сохранены.\n\n### Новые имена артефактов\n\nВ этом релизе изменились имена файлов (старые релизы остаются доступны):\n\n- `vodianoy-base-1.10.7.jar` и `vodianoy-base-1.10.7.jar.sha256` — универсальный jar для Java 17+;\n- `vodianoy-base-1.10.7-windows-x64.zip` и `.sha256` — portable для Windows;\n- `vodianoy-base-1.10.7-linux-x64.tar.gz` и `.sha256` — portable для Linux;\n- `vodianoy-base-1.10.7-macos-arm64.tar.gz` и `.sha256` — portable для macOS.\n\nВнутри архивов исполняемые файлы по-прежнему называются `VodianoyBase.exe`, `VodianoyBase` и `VodianoyBase.app`.\n\n### Манифест и проверка\n\n- В релиз добавлен **`artel-manifest.json`** по Artel Registry & Release Manifest Spec v1: id `vodianoy-base`,\n  отображаемое имя `Artel VodianoyBase`, версия, дата, заметки и все четыре артефакта с URL, размером, SHA-256 и\n  путём запуска. Он предназначен для Artel Launcher и реестра.\n- Release workflow сам собирает ассеты, генерирует манифест, публикует релиз с заголовком\n  `Artel VodianoyBase v1.10.7` и после публикации запускает общую проверку\n  `artel-oss/.github/.github/workflows/validate-release.yml@v1` с требованием манифеста.\n- Для тегов теперь обязательны непустые release notes.\n- `NOTICE` обновлён: `Artel VodianoyBase`, `Copyright 2026 Artel OSS (https://github.com/artel-oss)`;\n  `/api/about` возвращает то же имя, copyright и репозиторий Artel OSS.\n\n### Проверка\n\n- Полный Java suite на PG17: **259 тестов, 0 падений, 1 пропущен**; `tsc --noEmit`.\n- Maven собирает `vodianoy-base-1.10.7.jar`; локальная Windows portable-сборка создаёт\n  `vodianoy-base-1.10.7-windows-x64.zip` с `.sha256`.\n- Манифест проверен тестовым запуском: четыре артефакта, корректные URL, размеры, SHA-256 и `entry`;\n  release workflow проверяет манифест после публикации.\n\n---\n\n**EN summary:** Artel VodianoyBase now uses the required `Artel` display name, kebab-case `vodianoy-base-*` artifact\nnames, an `artel-manifest.json` for Artel Launcher, the Artel OSS copyright NOTICE and post-publish release-contract\nvalidation in the same GitHub Actions run.",
           "artifacts": [
             {
@@ -24,8 +24,8 @@
               "arch": "x64",
               "type": "zip",
               "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.7/vodianoy-base-1.10.7-windows-x64.zip",
-              "sha256": "dae99d1922f10a61d5ec6d9e33f0502a981803998f947edbef192c5664b05769",
-              "size": 56296713,
+              "sha256": "3bd6732262542f3912848d6d33f138e18b1c9ea2827ceef289c67c4f55ba0706",
+              "size": 56296582,
               "entry": "VodianoyBase/VodianoyBase.exe"
             },
             {
@@ -33,8 +33,8 @@
               "arch": "x64",
               "type": "tar.gz",
               "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.7/vodianoy-base-1.10.7-linux-x64.tar.gz",
-              "sha256": "9c28f9b8c0d30cdd1ce3c89ec0dbbd7310ad957d806527333704f97f3fd8ed1d",
-              "size": 60081927,
+              "sha256": "0eacc3899c6670a4d4a107dc0611bfa500d6bb2ab4ed800ecfc89e613c0004f7",
+              "size": 60079983,
               "entry": "VodianoyBase/bin/VodianoyBase"
             },
             {
@@ -42,8 +42,8 @@
               "arch": "arm64",
               "type": "tar.gz",
               "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.7/vodianoy-base-1.10.7-macos-arm64.tar.gz",
-              "sha256": "b55b584de5399e3d2bc9c88ae3426ad69aacec60e217c1277072b5cd6f961d02",
-              "size": 55864787,
+              "sha256": "8c406c4c5c28a64e6b7d2e8010ed9dbb8d139558771dae51a5789be334df1de8",
+              "size": 55864745,
               "entry": "VodianoyBase.app/Contents/MacOS/VodianoyBase"
             },
             {
@@ -51,7 +51,7 @@
               "arch": "any",
               "type": "jar",
               "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.7/vodianoy-base-1.10.7.jar",
-              "sha256": "1b63f0ef5ea9d74070c87593f663836218a72e9abb6ed0a4e025cb0d977146a7",
+              "sha256": "7feaec9b26f4570839cf585540e7992f249bd6cf4aec9d07ea9ebd0fbb81ba56",
               "size": 24458444,
               "entry": "vodianoy-base-1.10.7.jar"
             }
