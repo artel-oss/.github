@@ -26,6 +26,7 @@ jobs:
         if: ${{ inputs.require_manifest }}
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           ASSETS=$(gh release view "${{ inputs.tag }}" --json assets --jq '.assets[].name')
           echo "$ASSETS" | grep -qx 'artel-manifest.json' || { echo "Missing artel-manifest.json"; exit 1; }
