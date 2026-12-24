@@ -39,6 +39,10 @@
 | **Логи** (с ротацией) | `%LOCALAPPDATA%\Artel\<App>\logs\` | `${XDG_STATE_HOME:-~/.local/state}/artel/<id>/logs/` | `~/Library/Logs/Artel/<App>/` |
 | **Кэш** | `%LOCALAPPDATA%\Artel\<App>\cache\` | `${XDG_CACHE_HOME:-~/.cache}/artel/<id>/` | `~/Library/Caches/Artel/<App>/` |
 
+- **Запрещено** хранить пароли, токены и секреты открытым текстом в JSON/конфиг-файлах. Использовать системное хранилище секретов:
+  - **Windows:** Credential Manager или DPAPI (`CryptProtectData`).
+  - **macOS:** Keychain.
+  - **Linux:** Secret Service (GNOME Keyring / KWallet).
 - Временная поддержка старых версий (пока приложение ещё пишет рядом с exe): перечислить файлы в `preserve_files` в `registry.json` / `artel-manifest.json` — лаунчер скопирует их при обновлении.
 
 ## 7. Как подключить в новом проекте
