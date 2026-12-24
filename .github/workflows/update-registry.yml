@@ -58,3 +58,13 @@ jobs:
           [ -f registry/registry.json.sig ] && git add registry/registry.json.sig || true
           git commit -m "chore(registry): Обновить registry.json"
           git push
+      - name: Publish registry to rolling release registry-latest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ! gh release view registry-latest >/dev/null 2>&1; then
+            gh release create registry-latest --title "Artel Registry (latest)" --notes "Rolling release feed for environments where raw.githubusercontent.com is blocked." --latest=false
+          fi
+          FILES="registry/registry.json"
+          [ -f registry/registry.json.sig ] && FILES="$FILES registry/registry.json.sig"
+          gh release upload registry-latest $FILES --clobber
