@@ -3,6 +3,29 @@
     "id": "vodianoy-base",
     "name": "Artel VodianoyBase",
     "tagline": "Git-like version control for PostgreSQL schemas",
+    "description": "Artel VodianoyBase keeps the history of a PostgreSQL schema inside the database itself (schema `_pgvc`), shows it as a commit graph, and moves changes between Dev, Stage, Prod, and isolated customer sites.",
+    "features": [
+      {
+        "title": "No Docker, single JAR or portable app",
+        "description": "Built-in GitKraken-style web UI with nothing extra to install on database servers."
+      },
+      {
+        "title": "Captures DDL from any IDE",
+        "description": "Event triggers log changes made in DBeaver, pgAdmin, or DataGrip into a Working Tree with ready UP/DOWN SQL and partial commits."
+      },
+      {
+        "title": "Transaction-safe history",
+        "description": "Soft/hard reset, rollback, discard, and push run in one transaction with lock_timeout and a migration safety analyzer."
+      },
+      {
+        "title": "Offline sync",
+        "description": "Self-registering .sql bundles for psql and state-based .pgsnap.json snapshots for isolated customer databases."
+      },
+      {
+        "title": "Git-like operations",
+        "description": "Rename commits without changing hashes, Amend HEAD, Revert Commit, and real merge commits across diverged branches."
+      }
+    ],
     "repo": "artel-oss/VodianoyBase",
     "runtime": "bundled-jvm",
     "preserve_files": ["pgvc-environments.json"],
@@ -18,6 +41,17 @@
     "id": "tsarevna-cache",
     "name": "Artel TsarevnaCache",
     "tagline": "Hazelcast cluster & memory inspector",
+    "description": "Desktop inspector for monitoring Hazelcast clusters, inspecting distributed maps and memory usage, and troubleshooting live cache nodes.",
+    "features": [
+      {
+        "title": "Cluster overview",
+        "description": "Connect to Hazelcast clusters to inspect nodes, partitions, and health status."
+      },
+      {
+        "title": "Memory & map inspection",
+        "description": "Analyze entry counts, memory footprint, and cache statistics across distributed data structures."
+      }
+    ],
     "repo": "artel-oss/TsarevnaCache",
     "runtime": "jvm",
     "preserve_files": [],
@@ -30,6 +64,17 @@
     "id": "poludnitsa-ma",
     "name": "Artel PoludnitsaMA",
     "tagline": "JVM memory & leak inspector",
+    "description": "Standalone Java inspector for analyzing JVM memory usage, heap behavior, and potential memory leaks.",
+    "features": [
+      {
+        "title": "Heap & memory diagnostics",
+        "description": "Inspect JVM memory pools, allocation trends, and runtime pressure."
+      },
+      {
+        "title": "Leak investigation",
+        "description": "Identify growing object sets and suspicious retainers during profiling sessions."
+      }
+    ],
     "repo": "artel-oss/PoludnitsaMA",
     "runtime": "jvm",
     "preserve_files": [],

@@ -99,6 +99,11 @@ async function buildApp(app) {
     id: app.id,
     name: app.name,
     tagline: app.tagline,
+    ...(app.description ? { description: app.description } : {}),
+    ...(Array.isArray(app.features) && app.features.length > 0 ? { features: app.features } : {}),
+    ...(Array.isArray(app.screenshots) && app.screenshots.length > 0
+      ? { screenshots: app.screenshots }
+      : {}),
     repo: app.repo,
     runtime: app.runtime,
     preserve_files: app.preserve_files || [],
