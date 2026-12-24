@@ -27,7 +27,21 @@
 - Релизы идут через `release/vX.Y.Z` → `merge --no-ff` в `main` (+ тег) и обратно в `develop`.
 - Формат коммита: `тип(область): Описание` (до 72 символов).
 
-## 6. Как подключить в новом проекте
+## 6. Хранение настроек, логов и кэша (кроссплатформенно)
+- **Запрещено** писать настройки, логи, кэши, БД и временные файлы рядом с бинарником/exe (папка установки `apps/<id>/<version>/` пересоздаётся при обновлении и откате).
+- **Запрещено** хранить настройки в `%TEMP%` / `/tmp` (ОС чистит их).
+- Используй стандартные каталоги ОС (в Java — `System.getProperty("os.name")` + `XDG_*` / `LOCALAPPDATA`, в Rust — `dirs`, в .NET — `Environment.SpecialFolder`):
+
+| Тип данных | Windows | Linux (XDG) | macOS |
+|---|---|---|---|
+| **Настройки / конфиги** | `%LOCALAPPDATA%\Artel\<App>\` *(или `%APPDATA%\Artel\<App>\` только для мелких < 1 МБ доменных настроек)* | `${XDG_CONFIG_HOME:-~/.config}/artel/<id>/` | `~/Library/Application Support/Artel/<App>/` |
+| **Данные / БД (SQLite)** | `%LOCALAPPDATA%\Artel\<App>\data\` | `${XDG_DATA_HOME:-~/.local/share}/artel/<id>/` | `~/Library/Application Support/Artel/<App>/data/` |
+| **Логи** (с ротацией) | `%LOCALAPPDATA%\Artel\<App>\logs\` | `${XDG_STATE_HOME:-~/.local/state}/artel/<id>/logs/` | `~/Library/Logs/Artel/<App>/` |
+| **Кэш** | `%LOCALAPPDATA%\Artel\<App>\cache\` | `${XDG_CACHE_HOME:-~/.cache}/artel/<id>/` | `~/Library/Caches/Artel/<App>/` |
+
+- Временная поддержка старых версий (пока приложение ещё пишет рядом с exe): перечислить файлы в `preserve_files` в `registry.json` / `artel-manifest.json` — лаунчер скопирует их при обновлении.
+
+## 7. Как подключить в новом проекте
 1. Добавь короткий `AGENTS.md` / `CLAUDE.md` со ссылкой на этот файл.
 2. Подключи проверку в CI:
    ```yaml
