@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T06:41:16.949Z",
+  "generated_at": "2026-12-24T10:01:53.352Z",
   "apps": [
     {
       "id": "vodianoy-base",
@@ -14,6 +14,92 @@
       "default_args": [],
       "health_url": "http://127.0.0.1:8765",
       "versions": [
+        {
+          "version": "1.10.9",
+          "released_at": "2026-12-24T09:58:32Z",
+          "notes": "## macOS больше не задерживает релиз\n\nmacOS portable-сборка вынесена из основного release workflow в отдельный поток.\n\n- **Основной релиз** (`release.yml`) теперь собирает jar, Windows и Linux portable-архивы и публикует их вместе с\n  `artel-manifest.json`, не дожидаясь macOS-раннера. Проверка контракта релиза выполняется сразу после публикации.\n- **macOS** собирается отдельным workflow `release-macos.yml` после успешного завершения основного релиза (или\n  запускается вручную). Он:\n  - собирает `vodianoy-base-<версия>-macos-arm64.tar.gz` и `.sha256`;\n  - добавляет macOS-артефакт в уже опубликованный `artel-manifest.json`, сохраняя дату релиза, заметки и остальные\n    артефакты;\n  - загружает macOS-архив и обновлённый manifest в тот же GitHub Release;\n  - запускает проверку релизного контракта после обновления.\n- Если macOS-раннер занят или сборка не удалась, уже опубликованный релиз для Windows/Linux/jar остаётся доступен и\n  валиден; macOS-ассеты появляются в том же релизе после завершения или ручного перезапуска отдельного workflow.\n  Если macOS-ассет уже опубликован, повторная сборка не запускается.\n- В `build-artel-manifest.mjs` добавлены режимы частичного манифеста (`--platforms`) и слияния с существующим\n  манифестом (`--merge-existing`).\n\n## Проверка\n\n- YAML обоих workflow проверен парсером; manifest-генератор проверен в режимах partial (`windows,linux,jar`) и merge\n  (`macos`) с сохранением `released_at` и остальных артефактов.\n- Основной Java suite не менялся: **269 тестов, 0 падений, 1 пропущен**; `tsc --noEmit`.\n- CI feature-ветки зелёный.\n\n---\n\n**EN summary:** macOS portable builds now run in a separate `release-macos` workflow after the main release succeeds.\nThe main release (jar, Windows/Linux bundles and manifest) is published without waiting for macOS; the macOS archive and\nupdated `artel-manifest.json` are then attached to the same release. A queued/failed macOS runner no longer delays the\nrelease.",
+          "artifacts": [
+            {
+              "os": "windows",
+              "arch": "x64",
+              "type": "zip",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.9/vodianoy-base-1.10.9-windows-x64.zip",
+              "sha256": "9687bdb507a6034b0f16a76f52ed5854b03d06e44d6c9a0e1ad7a634bbab6cd1",
+              "size": 56303235,
+              "entry": "VodianoyBase/VodianoyBase.exe"
+            },
+            {
+              "os": "linux",
+              "arch": "x64",
+              "type": "tar.gz",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.9/vodianoy-base-1.10.9-linux-x64.tar.gz",
+              "sha256": "64211621131549df1f4c1ea8f68ff39f48635510c6b6d3437557549176a2c8d2",
+              "size": 60086786,
+              "entry": "VodianoyBase/bin/VodianoyBase"
+            },
+            {
+              "os": "macos",
+              "arch": "arm64",
+              "type": "tar.gz",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.9/vodianoy-base-1.10.9-macos-arm64.tar.gz",
+              "sha256": "35af0c0c7659c2944bb7fa07509539d8f62b269d4911ea847bd2ff258185d4aa",
+              "size": 55872555,
+              "entry": "VodianoyBase.app/Contents/MacOS/VodianoyBase"
+            },
+            {
+              "os": "any",
+              "arch": "any",
+              "type": "jar",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.9/vodianoy-base-1.10.9.jar",
+              "sha256": "976a6e32674292816e069b3303e0b7a0b1a6596db46aaf6a3e045f9fc480f85c",
+              "size": 24466880,
+              "entry": "vodianoy-base-1.10.9.jar"
+            }
+          ]
+        },
+        {
+          "version": "1.10.8",
+          "released_at": "2026-12-24T09:33:43Z",
+          "notes": "## Конфигурация — в пользовательском каталоге ОС\n\nПодключения к базам и настройки больше не хранятся по умолчанию в рабочей папке запуска. `pgvc-environments.json` и\n`pgvc-settings.json` теперь лежат в пользовательском каталоге конфигурации:\n\n- **Windows:** `%LOCALAPPDATA%\\Artel\\VodianoyBase\\` — именно Local, не Roaming: в файле есть пароли;\n- **Linux (XDG):** `${XDG_CONFIG_HOME:-~/.config}/artel/vodianoy-base/`; состояние/логи — в\n  `${XDG_STATE_HOME:-~/.local/state}/artel/vodianoy-base/`, кэш — в `${XDG_CACHE_HOME:-~/.cache}/artel/vodianoy-base/`;\n- **macOS:** `~/Library/Application Support/Artel/VodianoyBase/`.\n\nPortable-сборка использует тот же системный путь: принудительный `-Dpgvc.environments-file=$APPDIR/...` больше не\nпередаётся. Явный параметр `--pgvc.environments-file=…` сохранён для кастомных и portable-сценариев.\n\n### Безопасная миграция\n\nПри первом запуске новой версии старые `pgvc-environments.json` и `pgvc-settings.json` автоматически переносятся из\nстарого места:\n\n- рабочая директория (старый запуск обычного jar);\n- корень старого jpackage-бандла: рядом с `VodianoyBase.exe` в Windows, в корне переносимой папки в Linux и рядом с\n  `VodianoyBase.app` в macOS.\n\nДля каждого файла проверяется отдельно: перенос выполняется, только если целевой файл ещё не существует. Существующий\nцелевой файл никогда не перезаписывается; исходник удаляется только после успешной записи нового файла. Повторные\nзапуски ничего не меняют. На POSIX новый файл получает права `rw-------`.\n\n## Проверка\n\n- Новые тесты: `AppPathsTest` (Windows LocalAppData vs Roaming, XDG config/state/cache и fallback, macOS, blank\n  defaults и explicit override) и `LegacyConfigMigrationTest` (оба файла, отсутствие перезаписи, приоритет старого\n  portable-корня, `jpackage.app-path` для Windows/Linux/macOS).\n- Полный Java suite: **269 тестов, 0 падений, 1 пропущен**; `tsc --noEmit`.\n- Реальные проверки: обычный jar с временным `LOCALAPPDATA` перенёс файлы из cwd; Windows portable перенёс файлы из\n  корня `VodianoyBase/` рядом с exe; явный `--pgvc.environments-file=…` создал файл по custom-пути и не трогал\n  системный каталог.\n\n---\n\n**EN summary:** the environments/settings JSON files now default to the per-user OS config directory (Windows\n`%LOCALAPPDATA%\\Artel\\VodianoyBase\\`, Linux XDG config with XDG state/cache dirs, macOS Application Support). Old files\nfrom cwd or the previous portable layout are moved once, only when the target does not exist; an explicit\n`--pgvc.environments-file=…` override remains. The portable build no longer forces `$APPDIR` as the config location.",
+          "artifacts": [
+            {
+              "os": "windows",
+              "arch": "x64",
+              "type": "zip",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.8/vodianoy-base-1.10.8-windows-x64.zip",
+              "sha256": "354b0920bfbe106ed815d2372fa9d20b613262a3443a012d199325f90b5e1378",
+              "size": 56303375,
+              "entry": "VodianoyBase/VodianoyBase.exe"
+            },
+            {
+              "os": "linux",
+              "arch": "x64",
+              "type": "tar.gz",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.8/vodianoy-base-1.10.8-linux-x64.tar.gz",
+              "sha256": "54110c3d8d07a262488a117c170f0b2a66ad14f1a80f3bc0023e9064cac45b74",
+              "size": 60087921,
+              "entry": "VodianoyBase/bin/VodianoyBase"
+            },
+            {
+              "os": "macos",
+              "arch": "arm64",
+              "type": "tar.gz",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.8/vodianoy-base-1.10.8-macos-arm64.tar.gz",
+              "sha256": "db9f4f2072fea449f424bd5b0bfcbde6f67a4b9541e7bbe8981cfe2281bc77f9",
+              "size": 55872669,
+              "entry": "VodianoyBase.app/Contents/MacOS/VodianoyBase"
+            },
+            {
+              "os": "any",
+              "arch": "any",
+              "type": "jar",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.8/vodianoy-base-1.10.8.jar",
+              "sha256": "2ef25babc7e6b6e2bbf6c538ddb921718d9314d03ff94752c9c52ca787d63587",
+              "size": 24466910,
+              "entry": "vodianoy-base-1.10.8.jar"
+            }
+          ]
+        },
         {
           "version": "1.10.7",
           "released_at": "2026-12-23T12:22:14Z",
@@ -301,38 +387,6 @@
               "sha256": "bcfdb2e345c2c8d8929d8347c66ee406f3876b1185494d268cb0bf6e60bd6448",
               "size": 24430698,
               "entry": "VodianoyBase-1.10.0.jar"
-            }
-          ]
-        },
-        {
-          "version": "1.9.26",
-          "released_at": "2026-12-18T09:44:04Z",
-          "notes": "## Улучшение\n\n**Стало видно, что именно изменилось в UP/DOWN SQL.** Для изменённых и переименованных объектов блоки UP и DOWN\nтеперь сравниваются: изменённые строки подсвечиваются зелёным (новая версия) и красным (старая), а внутри строк\nподсвечиваются изменённые слова и фрагменты.\n\n- Например, у изменённого комментария подсвечивается только изменившееся слово (`billing` → `finance`), а у\n  view — изменённая строка условия и значение внутри неё (`0` → `10`).\n- Длинные строки в блоках сравнения переносятся по ширине, поэтому изменение видно без горизонтальной прокрутки.\n- Подсветка работает для всех `MODIFIED` и `RENAMED` изменений, а не только для функций и процедур, и автоматически\n  появляется во всех списках изменений: Working Tree, вкладка «Изменения» коммита, Revert, Sync, отчёты о выполнении.\n- В строке описания комментария теперь показываются оба значения (старое и новое); это также видно в матрице сравнения\n  схем.\n- Для `ADDED`/`DELETED` объектов сравнение старой и новой версии не показывается — у них нет пары.\n\n## Обновление\n\n`java -jar VodianoyBase-1.9.26.jar`, затем http://localhost:8765. Данные предыдущих версий подходят.\n\n---\n\n**Improvement (EN):** UP/DOWN SQL blocks for every modified or renamed object are now diff-highlighted: changed lines are\ngreen/red and changed words inside them are highlighted too. Long lines wrap so the changed fragment is visible\nwithout horizontal scrolling. Comment change descriptions show old → new values as well.",
-          "artifacts": [
-            {
-              "os": "any",
-              "arch": "any",
-              "type": "jar",
-              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.9.26/VodianoyBase-1.9.26.jar",
-              "sha256": "c61723a2934c30248b88bff911544bef6a4e6c53eab7d08976baa182afbde8f0",
-              "size": 24430700,
-              "entry": "VodianoyBase-1.9.26.jar"
-            }
-          ]
-        },
-        {
-          "version": "1.9.25",
-          "released_at": "2026-12-18T09:15:03Z",
-          "notes": "## Улучшение\n\n**Галочки изменений можно проставлять перетаскиванием.** В списке изменений рабочего дерева больше не нужно\nкликать каждую строку по отдельности.\n\n- Зажмите кнопку мыши на галочке и проведите вниз: все галочки по пути получат то же состояние, что и первая —\n  неотмеченные отметятся, а если начать с отмеченной, снимутся.\n- Работает в сгруппированном и плоском списке; заголовок группы тоже можно протянуть — выберутся или снимутся все\n  изменения этой группы.\n- Указатель может проходить по любой части строки, не только по самой галочке.\n- Обычный одиночный клик и управление с клавиатуры (Space) сохранены. Фильтр и свёрнутые группы учитываются:\n  меняются только строки, которые были под указателем.\n\n## Обновление\n\n`java -jar VodianoyBase-1.9.25.jar`, затем http://localhost:8765. Данные предыдущих версий подходят.\n\n---\n\n**Improvement (EN):** drag-to-select checkboxes in the Working Tree changes list: press on a checkbox and drag down —\nevery checkbox under the pointer (rows and group headers) takes the initial checkbox's target state. Single clicks,\nkeyboard Space, filtering and collapsed groups keep working as before.",
-          "artifacts": [
-            {
-              "os": "any",
-              "arch": "any",
-              "type": "jar",
-              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.9.25/VodianoyBase-1.9.25.jar",
-              "sha256": "905905bd6d8b0d477cd8492e5073a9b80380bed7e74502801935a3969fb5928e",
-              "size": 24429853,
-              "entry": "VodianoyBase-1.9.25.jar"
             }
           ]
         }
