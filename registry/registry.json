@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T02:43:59.619Z",
+  "generated_at": "2026-12-25T10:08:10.963Z",
   "apps": [
     {
       "id": "vodianoy-base",
@@ -37,6 +37,40 @@
       "default_args": [],
       "health_url": "http://127.0.0.1:8765",
       "versions": [
+        {
+          "version": "1.10.10",
+          "released_at": "2026-12-25T04:19:58Z",
+          "notes": "## Окно слияния стало проще\n\nОкно **Слить историю … в …** / привязки приведено к компоновке окна коммита:\n\n- убраны обе кнопки закрытия — крестик в заголовке и нижняя «Закрыть»;\n- кнопка **Слить … в …** перенесена из строки выбора коммита в нижнюю панель справа — туда, где обычно находится\n  основная кнопка **Коммит**;\n- селект коммита теперь занимает всю ширину, предпросмотр различий и чекбокс принятия отличий остаются в теле окна.\n\nОбычное окно Sync / Push не изменилось. В окне слияния закрыть его можно по `Esc` или кликом по затемнённому фону.\n\n## Проверка\n\n- `tsc --noEmit`.\n- Edge-сценарий на разошедшихся базах: в окне слияния 0 кнопок «Закрыть», в нижней панели ровно одна кнопка\n  слияния, в теле кнопки слияния нет; нажатие создаёт merge-коммит, тост success, ошибок консоли нет.\n- CI: 269 Java-тестов, 0 падений, 1 пропущен; UI screenshot flow обновлён и зелёный.\n\n---\n\n**EN summary:** the merge/link dialog now has no close buttons (header X and footer Close were removed) and its\nprimary action lives in the footer on the right, in the same position as the Commit button in other dialogs. The commit\nselect spans the full width. Esc and clicking the backdrop still close the dialog.",
+          "artifacts": [
+            {
+              "os": "windows",
+              "arch": "x64",
+              "type": "zip",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.10/vodianoy-base-1.10.10-windows-x64.zip",
+              "sha256": "76232c92ac9cb5c3c485a75d598b2b17d21c498c558534dee369dd29a68edf59",
+              "size": 56303308,
+              "entry": "VodianoyBase/VodianoyBase.exe"
+            },
+            {
+              "os": "linux",
+              "arch": "x64",
+              "type": "tar.gz",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.10/vodianoy-base-1.10.10-linux-x64.tar.gz",
+              "sha256": "a0498f8514c74fb879ac944a40422b6504ed4b5236ee1016358625062fb2fd70",
+              "size": 60088953,
+              "entry": "VodianoyBase/bin/VodianoyBase"
+            },
+            {
+              "os": "any",
+              "arch": "any",
+              "type": "jar",
+              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.10/vodianoy-base-1.10.10.jar",
+              "sha256": "cd00970508d2f46936f5d96411ade4394f9aa3cf04b1ce45d07445ce5a82f675",
+              "size": 24467075,
+              "entry": "vodianoy-base-1.10.10.jar"
+            }
+          ]
+        },
         {
           "version": "1.10.9",
           "released_at": "2026-12-24T09:58:32Z",
@@ -394,22 +428,6 @@
               "sha256": "cfa67b5c41ceed04db76fca4d9d80ad89fa8ded4186edf3db97e877990b1575b",
               "size": 24447102,
               "entry": "VodianoyBase-1.10.1.jar"
-            }
-          ]
-        },
-        {
-          "version": "1.10.0",
-          "released_at": "2026-12-18T10:12:57Z",
-          "notes": "## Документация\n\n**Версия 1.10.0 — документационный релиз.** Поведение программы не менялось; дополнены README и руководство\nпользователя по итогам ревизии последних 26 коммитов (v1.9.1–v1.9.26).\n\n- **README** (RU/EN): в разделе возможностей отражены изменения истории (жёсткий сброс к любому коммиту, перенос\n  ветки без изменения БД, откат без SQL при взаимно погашенных изменениях), переименование коммита, **Amend HEAD**,\n  обозреватель схемы с группировкой таблиц по схемам и загрузочной заглушкой, выбор изменений перетаскиванием и\n  подсветка старого/нового SQL. Добавлен блок о сравнении с учётом PostgreSQL (OID, `SET SCHEMA`, sequence/партиции,\n  deparser представлений PG 14–17). Быстрый старт обновлён под выбор базы и схем через host / port (или JDBC URL).\n- **Руководство пользователя** (`docs/MANUAL_RU.md`, `docs/MANUAL_EN.md`): добавлены разделы о переносе объектов\n  между схемами (`SET SCHEMA`, sequence с новым OID, `OWNED BY`), о производных FK/DEFAULT, которые не считаются\n  изменениями, о группировке sequence и партиций со своей таблицей, о сопоставлении по именам при частичном коммите\n  в связанной истории и о сравнении view между PostgreSQL 14/15 и 16/17 (необязательные префиксы `t.col` ↔ `col`).\n- Техническая документация уже обновлялась в каждом из этих коммитов; в ней добавлена запись об этой ревизии.\n\n## Обновление\n\n`java -jar VodianoyBase-1.10.0.jar`, затем http://localhost:8765. Данные предыдущих версий подходят.\n\n---\n\n**Documentation (EN):** release 1.10.0 updates README and the Russian/English user manual after auditing the last\n26 commits: history editing, rename, Amend HEAD, Schema Explorer loading/schema grouping, drag-select, old/new SQL\nhighlighting, PostgreSQL-aware comparison (OIDs, SET SCHEMA, sequence/partition grouping, PG14–17 view deparser),\nlinked-history partial commits and schema-move details. No runtime behavior changes.",
-          "artifacts": [
-            {
-              "os": "any",
-              "arch": "any",
-              "type": "jar",
-              "url": "https://github.com/artel-oss/VodianoyBase/releases/download/v1.10.0/VodianoyBase-1.10.0.jar",
-              "sha256": "bcfdb2e345c2c8d8929d8347c66ee406f3876b1185494d268cb0bf6e60bd6448",
-              "size": 24430698,
-              "entry": "VodianoyBase-1.10.0.jar"
             }
           ]
         }
