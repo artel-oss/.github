@@ -1,4 +1,4 @@
 untrusted comment: signature from minisign secret key
-RURH4lE8Oeo0FJwBHEnQ0lcgxPWNDh0i0my5B9hmg+BYa4FF9XyxQKCiX15b+SRBPxvXDaUdDCfZIKeeoK7pvDMkIHgueQxRfAI=
-trusted comment: timestamp:1798595398	file:registry.json	hashed
-N8KKyOVdaeG7yOUsTNWRPizntC4TF9PumOHhuv+RoLBxhnZ+dsEE1wAFwJyZ2T5BT5gJ/MiYtrUOGMG+1p8fBw==
+RURH4lE8Oeo0FMSvyEqx0KocWNYHRo/fLNneOFsiYLCNT8mG+xkyLaPJjpVB637Pd5La1Qs6tfyrSnGh7SqSCiS5lAMo2wRTNQc=
+trusted comment: timestamp:1798621874	file:registry.json	hashed
+WG0SRXTWm5y/RXDL2jKmERe8rcMeC17MlQPoLNLXdUWaUGo7l4UikleC3XlhpmwKb0IGXdl5Q2xPYgvr061YAQ==
